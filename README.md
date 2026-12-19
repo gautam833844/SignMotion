@@ -2,6 +2,8 @@
 
 SignMotion is a **video-upload-based sign language recognition prototype** developed as an assistive communication project for the Software Developer Intern assessment at Frigga Cloud Labs.
 
+**Repository:** https://github.com/gautam833844/SignMotion
+
 Using the MERN stack alongside an isolated Python inference worker powered by **AI4Bharat OpenHands SL-GCN** and **MediaPipe Holistic**, SignMotion accepts uploaded Indian Sign Language (ISL) videos, translates isolated signs into readable text, supports user confirmation/correction, text-to-speech playback, exportable reports, and stores analysis metadata in MongoDB—without permanently storing uploaded video files or raw skeletal landmarks.
 
 > **Experimental Prototype Notice:** SignMotion is intentionally finalized as an **isolated-sign video-upload prototype** for Indian Sign Language (ISL). It does **not** translate arbitrary sentences, and predictions are unconfirmed suggestions requiring user verification—prediction scores are **not** guaranteed accuracy, and unsupported gestures may produce incorrect predictions. **Do not rely on SignMotion for medical, emergency, or other critical communication.**
@@ -59,7 +61,26 @@ Deaf and hard-of-hearing individuals who communicate using sign language often e
              +------------------------------------+                                 +--------------------------------------+
 ```
 
-See [docs/architecture.md](docs/architecture.md) for detailed component responsibilities, schemas, concurrency bounds, and API endpoints, and [recognition/README.md](recognition/README.md) for model architecture, safe `weights_only=True` extraction, and provenance.
+See [docs/architecture.md](docs/architecture.md) for detailed component responsibilities, schemas, concurrency bounds, and API behavior, and [recognition/README.md](recognition/README.md) for model architecture, safe `weights_only=True` extraction, and provenance.
+
+### API Endpoints Summary
+
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| `GET` | `/api/health` | Express API liveness check (`200`). |
+| `GET` | `/api/ready` | MongoDB readiness check (`200` connected, `503` unavailable). |
+| `GET` | `/api/recognition/status` | Persistent Python worker readiness, queue bounds, model ID, and DB status. |
+| `GET` | `/api/recognition/vocabulary` | Returns the `263` supported isolated ISL word glosses. |
+| `POST` | `/api/recognition/suggest-trim` | Advisory inactive-footage trim suggestion for uploaded MP4/WebM clips. |
+| `POST` | `/api/recognition/analyze` | Validates upload (`<= 25 MB`, `<= 30 s`, `language=ISL`, `mode=isolated`), runs optional trimmed SL-GCN inference, saves metadata to `recognitions`, and deletes temp upload. |
+| `GET` | `/api/recognition/records` | Newest-first paginated recognition history with DB-side `search` and `status` filters. |
+| `GET` | `/api/recognition/records/:id` | Retrieves a single recognition record by ObjectId. |
+| `PATCH` | `/api/recognition/records/:id` | Updates user-confirmed/corrected text independently from model output. |
+| `DELETE` | `/api/recognition/records/:id` | Deletes a single recognition record. |
+| `POST` | `/api/videos/validate` | FFprobe-only MP4/WebM upload validation (no persistence). |
+| `POST` | `/api/videos/analyze` | Secondary FFmpeg grayscale pixel-difference motion analysis (no persistence). |
+| `POST` | `/api/analyses` | Runs secondary motion analysis and saves metadata to `analyses`. |
+| `GET` / `DELETE` | `/api/analyses`, `/api/analyses/:id` | Lists, fetches, or deletes secondary motion analysis records. |
 
 ---
 
@@ -184,3 +205,12 @@ All items below represent **future scope only (not currently implemented)**:
 4. **Real-Time Camera Recognition:** Process live camera streams and render low-latency captions directly beneath the viewfinder instead of requiring manual file uploads.
 5. **Multiple Sign Languages:** Train and serve distinct, validated model pipelines for additional sign languages (such as ASL and JSL) with explicit language selection.
 6. **Animated Signing Research:** Study and evaluate synthetic or animated signing content separately from real human signing videos.
+
+---
+
+## Attribution & Development Log
+
+- **Pretrained Model & Code:** [AI4Bharat/OpenHands](https://github.com/AI4Bharat/OpenHands) SL-GCN architecture and preprocessing logic (**Apache-2.0 License**).
+- **Training Dataset (Primary Prototype):** **INCLUDE** Indian Sign Language dataset (`https://zenodo.org/record/4010759`, Sridhar et al., ACM MM 2020; **CC BY 4.0**). See [recognition/README.md](recognition/README.md) for artifact SHA-256 digests and provenance.
+- **Research-Only Dataset (Not Integrated):** **ISL-CSLTR** corpus (`DOI: 10.17632/kcmpdxky7p.1`, **CC BY 4.0**), documented in [docs/phrase-recognition-experiment.md](docs/phrase-recognition-experiment.md).
+- **Code0 Activity Log:** Genuine verified entries are tracked in [docs/code0-activity-log.md](docs/code0-activity-log.md) (currently `0` recorded entries; pending before final submission). See [docs/assessment-compliance.md](docs/assessment-compliance.md) for full assessment checklist status.
