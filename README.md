@@ -157,9 +157,39 @@ From `client/`:
 - **Frontend Lint & Build:** `oxlint` **`0` warnings / `0` errors** (`33` files); `vite build` **passed**.
 - **Manual Browser Testing:** **Passed** (user-confirmed end-to-end verification across upload, preview, trim, recognition, advisory warnings, confirmation, speech, reports, history, themes, and navigation persistence).
 
-## Screenshots & Demonstration
+## Application Screenshots
 
-*No screenshots are currently saved in `docs/screenshots/`. Add application screenshots and/or a `3–5` minute walkthrough demo video link here before final GitHub submission.*
+All screenshots below are genuine captures from the local SignMotion application running against the Express API, local MongoDB, and the pretrained **AI4Bharat OpenHands SL-GCN** worker (`docs/screenshots/`).
+
+### 1. Sign Recognition Workspace
+
+![SignMotion Sign Recognition Workspace](docs/screenshots/Screenshot%202026-12-18%20205516.png)
+
+*Primary Sign Recognition workspace displaying live readiness indicators (**API Online**, **Database Connected**, **SL-GCN Ready (ISL)**), explicit `263 INCLUDE glosses` scope notice, and MP4/WebM drag-and-drop upload controls. (Captured on `2026-12-18` under the earlier `15 s` limit prior to expanding uploads to `30 s` and adding the simplified "Sign Language to Text" heading and theme toggle in Step 11.6.1.)*
+
+### 2. Recognition History & Authentic `Clock` Report Detail
+
+![SignMotion Recognition History and Clock Report Detail](docs/screenshots/Screenshot%202026-12-18%20211823.png)
+
+*MongoDB-backed Recognition History table and expanded report detail for an authentic held-out INCLUDE **Clock** sample (`100%` uncalibrated model prediction score, `100%` pose coverage, `98.8%` hand coverage, `54.2 s` CPU processing time), showing the **Unconfirmed** status kept strictly separate from user-confirmed communication text alongside JSON export and print options.*
+
+### 3. Recognized Text Controls & Extended-Clip Limitation Example
+
+![SignMotion Recognized Text Card Showing Extended-Clip Misclassification](docs/screenshots/Screenshot%202026-12-18%20225600.png)
+
+*Dedicated **Recognized Text** output card with Top-5 candidate chips, editable confirmation workflow, **Copy / Speak / Large Display** controls (disabled until explicit user confirmation), report export buttons (`.txt`, `.json`, Print / PDF), landmark coverage bars, and video/model metadata. This real capture illustrates the documented limitation on an artificially extended **`20 s`** `Clock` clip containing trailing stationary frames, which the model misclassified as **`rich` (`61.95%` uncalibrated score)**—motivating the Clip Trim Range control and advisory quality warnings.*
+
+### 4. Secondary Motion Diagnostics Workspace
+
+![SignMotion Secondary Motion Diagnostics Workspace](docs/screenshots/Screenshot%202026-12-18%20142052.png)
+
+*Preserved FFmpeg grayscale pixel-difference motion analysis view (retained under **Advanced Diagnostics** on the About page for secondary technical inspection).*
+
+> **Archived Iteration Captures:** Five additional `2026-12-18` captures remain in `docs/screenshots/` documenting earlier pre-recognition dashboard iterations and empty history states; they are intentionally excluded from the main README gallery to avoid duplicating views or displaying superseded prototype text.
+
+### Demonstration Video
+
+*Demonstration video: **Not provided**.*
 
 ---
 
