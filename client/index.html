@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SignMotion — Sign Language to Text</title>
+    <script>
+      (function () {
+        try {
+          var raw = window.localStorage.getItem('signmotion.preferences.v1');
+          var prefs = raw ? JSON.parse(raw) : {};
+          var mode = prefs.themeMode || 'system';
+          var prefersDark =
+            window.matchMedia &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var resolved =
+            mode === 'light' || mode === 'dark'
+              ? mode
+              : prefersDark
+                ? 'dark'
+                : 'light';
+          var root = document.documentElement;
+          root.setAttribute('data-theme', resolved);
+          root.setAttribute('data-theme-mode', mode);
+          root.setAttribute('data-text-scale', prefs.textScale || 'normal');
+          if (prefs.reducedMotion) {
+            root.setAttribute('data-reduced-motion', 'true');
+          }
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
